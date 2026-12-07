@@ -3,7 +3,7 @@ Contributors: paulbryanvisual
 Requires at least: 6.4
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.11.0
+Stable tag: 1.12.0
 License: GPL-2.0-or-later
 
 The lead-capture form and first-party visitor tracker, packaged to travel
@@ -200,6 +200,13 @@ campaign credited when the visitor came back from the donation host).
   domain during development.
 
 == Changelog ==
+
+= 1.12.0 =
+* Opened and Clicked on send lists: with a Campaigns board set, a donor who
+  arrives through their personal email link has their row on that campaign's
+  send list (found from the link's utm_campaign = Tracking code) moved from
+  Sent or Drafted to Opened and Clicked. Only Email Draft is written; every
+  other status stays; nothing is created.
 
 = 1.11.0 =
 * A People group per form: people_group="…" on [leadkit_monday_form] puts the

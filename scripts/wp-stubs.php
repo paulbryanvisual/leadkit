@@ -307,6 +307,9 @@ class LkMonday {
 		if ( isset( $val['date'] ) ) {
 			return (string) $val['date'];
 		}
+		if ( isset( $val['label'] ) ) {
+			return (string) $val['label']; // A status column.
+		}
 		if ( isset( $val['text'] ) ) {
 			return (string) $val['text'];
 		}

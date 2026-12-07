@@ -311,6 +311,7 @@ function leadkit_visitor_write( $board, $visitor, $data, $link ) {
 		'dk_miss' => 0,       // When that key last matched no donor.
 		'dk_person' => '',    // The People item that key named.
 		'eids'    => array(), // Email ids seen on this browser's touches (email-clicks.php).
+		'sl_done' => array(), // "campaign|person" already marked on a send list (send-list.php).
 	);
 	$st = leadkit_visitor_merge( $st, $data );
 	if ( ! empty( $link['item'] ) ) {
@@ -432,6 +433,9 @@ function leadkit_visitor_write( $board, $visitor, $data, $link ) {
 	if ( $st['dk'] && $dk_due && ! empty( $cols['person'] ) ) {
 		leadkit_donor_key_link( $board, $row, $visitor, $cols, $st );
 	}
+	// That donor's row on each campaign's send list: Opened and Clicked
+	// (send-list.php).
+	leadkit_send_list_mark( $visitor, $st );
 
 	// An officer email's id on a campaign touch (utm_term e20261026-104312): that
 	// email's Emailed subitem gets its Clicked date (email-clicks.php).
