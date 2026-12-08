@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.12.0
+
+- **Opened and Clicked on the send list.** Settings → LeadKit → Campaigns
+  board: when a donor arrives through their personal email link (with its
+  donor key), LeadKit finds the campaign whose **Tracking code** is the
+  link's `utm_campaign` (any case), follows its **Send list board** link, and
+  sets **Email Draft** on that donor's row to **Opened and Clicked** when it
+  says Sent or Drafted (Drafted: the officer sent it before their drafts
+  script noticed; the script records the send when it sees Opened and
+  Clicked). Every other status stays, only Email Draft is written (Email Draft
+  Note and Gmail Draft IDs belong to the drafts script), and nothing is ever
+  created. Rows are found through People's connection columns and checked to
+  connect back to the same person; send-list columns are found by title
+  ("Person", "Email Draft"), since each campaign's list is a copy with new
+  column ids. The Campaigns lookup is cached five minutes. Each campaign is
+  done once per browser and donor, so repeat visits write nothing; monday.com
+  not answering means the next write tries again. An unknown campaign or a
+  donor with no row is noted with the donor-key notes.
+- Before this, a donor's click set **Clicked email link** on People but left
+  the send list at Sent.
+- `scripts/check-send-list.php` (29 checks). The fake monday.com shows a
+  status column's label as its text.
+
 ## 1.11.0
 
 - **A People group per form.** `[leadkit_monday_form … people_group="Gala interest"]`
